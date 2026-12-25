@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore beautiful destinations, save your dream trips, and keep your own travel journal.">
+<meta name="theme-color" content="#f9f7f1">
+<title>Somewhere Someday — Your travel wishlist</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="destinations.js" defer></script>
+<script src="wishlist.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Somewhere Someday home"><span class="brand-mark" aria-hidden="true"><span>✳</span></span><span class="brand-words">somewhere<span>someday<span class="brand-dot">.</span></span></span></a>
+    <div class="nav-links">
+      <a href="#explore" class="nav-link active" data-nav="explore">Explore</a>
+      <a href="#wishlist" class="nav-link journal-nav" data-nav="wishlist"><span aria-hidden="true" class="nav-heart">♡</span><span>My wishlist</span><span id="nav-count" class="nav-count">0</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section id="home" class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> A little place for big dreams</div>
+    <h1 id="hero-title">Every adventure<br>starts <em>somewhere.</em></h1>
+    <p>From quiet mountain escapes to sun-drenched shores, find the places you'll visit someday. Collect them, dream a little, and make the journey yours.</p>
+    <div class="hero-actions"><a class="button primary" href="#explore">Explore destinations</a><a class="text-link" href="#wishlist">My wishlist <span aria-hidden="true">♡</span></a></div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo" role="img" aria-label="Illustrative photograph of a tranquil alpine lake in the Italian Dolomites"></div>
+    <div class="postcard"><span class="postcard-place">The Dolomites, Italy</span><span class="postcard-bottom">Alpine lakes · Mountain escape</span><span aria-hidden="true" class="postcard-stamp">✳</span></div>
+  </div>
+</section>
+<section id="explore" class="explore container" aria-labelledby="explore-title">
+  <div class="section-row">
+    <div><div class="eyebrow">Find your next escape</div><h2 id="explore-title">Discover destinations</h2><p>Start with a place that speaks to you.</p></div>
+    <label class="search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search-input" placeholder="Search a destination or country" autocomplete="off" aria-label="Search destinations"><button id="clear-search" class="clear-search" aria-label="Clear search" type="button" hidden>×</button></label>
+  </div>
+  <div class="filter-row">
+    <div id="category-filters" class="chips" role="group" aria-label="Destination categories">
+      <button type="button" class="chip active" data-category="All" aria-pressed="true">All places</button>
+      <button type="button" class="chip" data-category="Beach" aria-pressed="false">Beach</button>
+      <button type="button" class="chip" data-category="Mountain" aria-pressed="false">Mountain</button>
+      <button type="button" class="chip" data-category="City" aria-pressed="false">City</button>
+      <button type="button" class="chip" data-category="Nature" aria-pressed="false">Nature</button>
+    </div>
+    <label class="sort-control"><span>Sort by</span><select id="sort-select" aria-label="Sort destinations"><option value="recommended">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label>
+  </div>
+  <div class="results-line"><p id="result-count" role="status" aria-live="polite"></p><button id="reset-filters" class="subtle-button" type="button" hidden>Reset filters</button></div>
+  <div id="destination-grid" class="destination-grid" aria-label="Destinations"></div>
+  <div id="no-results" class="empty-state" hidden><div class="empty-symbol" aria-hidden="true">⌕</div><h3>No destinations found</h3><p>Try a different search or choose another category.</p><button id="empty-reset" type="button" class="button secondary">Clear filters</button></div>
+</section>
+<section id="wishlist" class="wishlist-area" aria-labelledby="wishlist-title">
+  <div class="container">
+    <div class="wishlist-heading">
+      <div><div class="eyebrow"><span aria-hidden="true">♡</span> Your dreams, collected</div><h2 id="wishlist-title">My Someday Journal</h2><p>A collection of the places you'll go — and the little reasons why.</p></div>
+      <div class="wishlist-stats" aria-label="Journal summary"><div><strong id="saved-count">0</strong><span>Saved places</span></div><div><strong id="visited-count">0</strong><span>Visited</span></div></div>
+    </div>
+    <div id="wishlist-controls" class="wishlist-controls" hidden>
+      <div class="chips" role="group" aria-label="Wishlist status"><button type="button" class="chip active" data-status="all" aria-pressed="true">All saved</button><button type="button" class="chip" data-status="dreaming" aria-pressed="false">Someday</button><button type="button" class="chip" data-status="visited" aria-pressed="false">Visited</button></div>
+      <p class="small-text">Saved only on this device.</p>
+    </div>
+    <div id="wishlist-grid" class="wishlist-grid"></div>
+    <div id="empty-wishlist" class="empty-state journal-empty"><div class="empty-symbol" aria-hidden="true">♡</div><h3>Your story starts here.</h3><p>Tap the heart on any destination to save it. Add a little note about why you want to go, and check it off when you've been.</p><a class="button primary" href="#explore">Find a place to save</a></div>
+    <div id="empty-status" class="empty-state" hidden><h3 id="empty-status-title">No places here yet.</h3><p>Switch status filters to see your other saved destinations.</p><button id="show-all-saved" class="button secondary" type="button">Show all saved places</button></div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-words">somewhere<span>someday<span class="brand-dot">.</span></span></span></a><p>Take the scenic route. <span>Keep dreaming.</span></p><a href="#explore">Back to explore</a></div></footer>
+<dialog id="destination-dialog" class="detail-dialog" aria-labelledby="detail-title">
+  <div class="dialog-photo" id="detail-photo" role="img"><button id="close-dialog" class="close-dialog" type="button" aria-label="Close destination details">×</button></div>
+  <div class="dialog-content"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-country" class="detail-country"></p><p id="detail-description"></p><dl class="detail-facts"><div><dt>Best for</dt><dd id="detail-best"></dd></div><div><dt>Travel mood</dt><dd id="detail-mood"></dd></div></dl><div class="detail-actions"><button id="detail-save" class="button primary" type="button"></button><button id="detail-visit" class="button secondary" type="button" hidden></button></div><div id="detail-note-wrap" class="note-editor" hidden><label for="detail-note">My someday note</label><textarea id="detail-note" rows="3" maxlength="300" placeholder="What's calling you to this place?"></textarea><div class="note-bottom"><span id="note-count">0 / 300</span><button id="save-note" type="button" class="button secondary">Save note</button></div><p class="note-feedback" id="note-feedback" aria-live="polite"></p></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript">Please enable JavaScript to browse destinations and save your wishlist.</p></noscript>
+</body></html>
