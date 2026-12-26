@@ -70,25 +70,23 @@ node --test tests/wishlist.test.cjs
 
 Six automated tests cover the catalogue, name/country search, combined filtering and sorting, saved-place storage, note/visited persistence and corrupted/unavailable storage. The UI was also checked in a browser on desktop and a 390px responsive viewport, including save/remove, search, filters, notes, visited and refresh persistence.
 
-## Submit or deploy
+## Deployment
 
-### GitHub repository
+The project is deployed on Vercel and is publicly accessible.
 
-Create an empty GitHub repository named `somewhere-someday` (choose public/private according to your submission instructions). In the extracted project folder:
+- **Live Demo:** https://somewheresomeday-dist.vercel.app/
 
-```bash
-git init
-git add .
-git commit -m "Build Somewhere Someday travel wishlist"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/somewhere-someday.git
-git push -u origin main
-```
+### Deployment Configuration
 
-### GitHub Pages (optional)
+| Configuration | Value |
+|---|---|
+| Hosting Platform | Vercel |
+| Application Preset | Other |
+| Root Directory | dist |
+| Production Branch | main |
 
-If your GitHub repository supports Pages, copy the files inside `dist` to a folder called `docs` in your repository, commit and push. Open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub will show the deployed link once publication completes. All assets are relative paths, so the project can also be deployed by selecting `dist` as the publish directory on a static hosting service.
-
+The website supports automatic redeployment whenever changes
+are pushed to the main branch.
 ## Demo walkthrough
 
 The accompanying silent MP4 is a short, captioned walkthrough built from genuine browser screenshots taken while testing search, category filters, the wishlist, notes, refresh persistence, removal and the mobile layout. It is a screen-capture walkthrough rather than a continuous raw screen recording.
